@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Secrets
+.env
+# Données générées
+data/store/
+# Frontend
+frontend/node_modules/
+frontend/dist/
+# Divers
+.DS_Store
+.ipynb_checkpoints/
+*.log

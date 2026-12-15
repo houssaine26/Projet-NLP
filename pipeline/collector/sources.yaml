@@ -1,0 +1,20 @@
+# 👤 Responsable : Personne A (collecte)
+# TODO(A) : vérifier l'URL exacte du flux RSS de chaque site (souvent /rss ou /feed)
+# et le respect de leurs conditions d'utilisation / robots.txt.
+sources:
+  - name: hespress
+    site: https://www.hespress.com
+    rss: TODO
+    language: ar
+  - name: le360
+    site: https://fr.le360.ma
+    rss: TODO
+    language: fr
+  - name: medias24
+    site: https://medias24.com
+    rss: TODO
+    language: fr
+  - name: mwn
+    site: https://www.moroccoworldnews.com
+    rss: TODO
+    language: en

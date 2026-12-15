@@ -1,0 +1,14 @@
+/* Style de départ volontairement simple. TODO(D) : le vrai design. */
+:root { font-family: system-ui, sans-serif; color: #1f2328; background: #f6f7f9; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 1.6rem; margin: 0 0 12px; }
+.controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.pills { display: flex; gap: 6px; margin-bottom: 12px; }
+.pills.wrap { flex-wrap: wrap; }
+.pills button { border: 1px solid #d0d7de; background: white; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.pills button.active { background: #1f6feb; border-color: #1f6feb; color: white; }
+.card { background: white; border: 1px solid #e3e6ea; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.card h2 { font-size: 1.1rem; margin: 6px 0; }
+.card footer { font-size: .85rem; color: #57606a; display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { font-size: .75rem; background: #eef4ff; color: #1f4fb0; border-radius: 6px; padding: 2px 8px; }
+.muted { color: #6e7781; }

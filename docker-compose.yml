@@ -1,0 +1,32 @@
+# docker compose up --build   → site sur http://localhost:5173, API sur http://localhost:8000/docs
+# docker compose run --rm pipeline   → lance le pipeline du matin
+services:
+  db:
+    image: postgres:16
+    env_file: .env
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: .env
+    depends_on: [db]
+    ports: ["8000:8000"]
+    volumes: [./data:/app/data]
+
+  pipeline:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: .env
+    depends_on: [db]
+    volumes: [./data:/app/data]
+    command: ["python", "-m", "pipeline.run_daily"]
+    profiles: [jobs]
+
+  frontend:
+    build: ./frontend
+    environment: [VITE_API_URL=http://api:8000]
+    depends_on: [api]
+    ports: ["5173:5173"]
+
+volumes:
+  pgdata:

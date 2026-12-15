@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ex-fr-1",
+    "source": "exemple-fr",
+    "url": "https://example.com/fr/1",
+    "language": "fr",
+    "category": "tech",
+    "title": "[EXEMPLE] Une start-up lance une application de covoiturage entre villes",
+    "text": "Une jeune entreprise fictive a présenté lundi une application de covoiturage entre les grandes villes du pays. L'application met en relation des conducteurs et des passagers qui font le même trajet. Selon ses fondateurs, elle compte déjà plusieurs milliers d'inscrits pendant sa phase de test. Le service sera d'abord disponible entre trois villes, avant d'être étendu au reste du pays. Les fondateurs affirment vouloir réduire le coût des déplacements pour les étudiants. Une version en arabe et en anglais est prévue pour le mois prochain.",
+    "published_at": "2026-12-15T07:00:00+00:00"
+  },
+  {
+    "id": "ex-fr-2",
+    "source": "exemple-fr",
+    "url": "https://example.com/fr/2",
+    "language": "fr",
+    "category": "sport",
+    "title": "[EXEMPLE] Le club local remporte le derby au terme d'un match serré",
+    "text": "Le club local a remporté le derby samedi soir sur le score de deux buts à un. Les visiteurs avaient pourtant ouvert le score dès la dixième minute de jeu. L'égalisation est intervenue juste avant la mi-temps, sur un coup franc. Le but de la victoire a été marqué à cinq minutes de la fin du match. Grâce à ce succès, l'équipe remonte à la troisième place du classement. Le prochain match aura lieu à l'extérieur la semaine prochaine.",
+    "published_at": "2026-12-15T07:00:00+00:00"
+  },
+  {
+    "id": "ex-ar-1",
+    "source": "exemple-ar",
+    "url": "https://example.com/ar/1",
+    "language": "ar",
+    "category": "economie",
+    "title": "[مثال] افتتاح سوق أسبوعي جديد للمنتجات المحلية",
+    "text": "افتتحت جماعة محلية خيالية يوم الأحد سوقا أسبوعيا جديدا مخصصا للمنتجات المحلية. ويضم السوق عشرات البائعين من الفلاحين والحرفيين في المنطقة. وقال المنظمون إن الهدف هو دعم الإنتاج المحلي وتقريب المنتجات من المستهلكين. وعرف اليوم الأول إقبالا كبيرا من سكان المدينة والقرى المجاورة. ومن المنتظر أن يفتح السوق أبوابه كل يوم أحد من الصباح إلى المساء.",
+    "published_at": "2026-12-15T07:00:00+00:00"
+  },
+  {
+    "id": "ex-ar-2",
+    "source": "exemple-ar",
+    "url": "https://example.com/ar/2",
+    "language": "ar",
+    "category": "societe",
+    "title": "[مثال] حملة تطوعية لتنظيف الشاطئ بمشاركة الشباب",
+    "text": "نظمت جمعية خيالية يوم السبت حملة تطوعية لتنظيف أحد الشواطئ. وشارك في الحملة أكثر من مائة شاب وشابة من مختلف الأحياء. وتم جمع كميات كبيرة من البلاستيك والنفايات طوال اليوم. وأكد المنظمون أن الحملة تهدف إلى التوعية بأهمية حماية البيئة البحرية. وتعتزم الجمعية تنظيم حملات مماثلة في شواطئ أخرى خلال الأشهر المقبلة.",
+    "published_at": "2026-12-15T07:00:00+00:00"
+  },
+  {
+    "id": "ex-en-1",
+    "source": "exemple-en",
+    "url": "https://example.com/en/1",
+    "language": "en",
+    "category": "culture",
+    "title": "[EXAMPLE] City library opens a new digital learning space",
+    "text": "The city library opened a new digital learning space on Wednesday. The room offers free computers, fast internet and coding workshops for young people. Organisers said the space was designed for students who lack equipment at home. Workshops will be held every weekend and are open to everyone. The library plans to add courses on artificial intelligence next year.",
+    "published_at": "2026-12-15T07:00:00+00:00"
+  },
+  {
+    "id": "ex-en-2",
+    "source": "exemple-en",
+    "url": "https://example.com/en/2",
+    "language": "en",
+    "category": "tech",
+    "title": "[EXAMPLE] Start-up unveils intercity car-sharing app",
+    "text": "A fictional start-up unveiled an intercity car-sharing app on Monday. The app connects drivers and passengers travelling on the same route. Its founders say several thousand users signed up during the test phase. The service will first cover three cities before expanding nationwide. The founders say they want to cut travel costs for students.",
+    "published_at": "2026-12-15T07:00:00+00:00"
+  }
+]

@@ -1,0 +1,9 @@
+# Modèles pré-entraînés (lourd : à installer seulement par ceux qui en ont besoin)
+-r requirements.txt
+torch
+transformers
+sentencepiece
+protobuf
+sentence-transformers
+rouge-score
+datasets
