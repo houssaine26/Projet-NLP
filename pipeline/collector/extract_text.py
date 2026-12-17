@@ -1,9 +1,30 @@
 """👤 Responsable : Personne A (collecte)"""
+import html
+import re
+
+import trafilatura
+
+from pipeline.collector import http
+
+_FOOTERS = [
+    re.compile(r"The post .*? appeared first on .*?\.?\s*$", re.S),
+    re.compile(r"L[’']article .*? est apparu en premier sur .*?\.?\s*$", re.S),
+    re.compile(r"ظهرت المقالة .*? أولاً على .*?\.?\s*$", re.S),
+]
+
+
+def clean_html(raw: str) -> str:
+    """HTML du flux → texte brut, sans le pied de page "The post … appeared first on …"."""
+    text = trafilatura.extract(f"<html><body>{raw}</body></html>") or ""
+    if not text:  # repli simple
+        text = re.sub(r"<[^>]+>", " ", raw)
+    text = html.unescape(text)
+    for footer in _FOOTERS:
+        text = footer.sub("", text)
+    return re.sub(r"[ \t]+", " ", text).strip()
 
 
 def extract_text(url: str) -> str:
-    """Télécharge la page et retourne seulement le texte de l'article
-    (sans menus ni publicités)."""
-    # TODO(A) : trafilatura.extract(trafilatura.fetch_url(url))
-    # Penser à : un délai entre les requêtes, un User-Agent clair, gérer les erreurs.
-    raise NotImplementedError
+    """Télécharge la page et ne garde que le texte de l'article (sans menus ni pubs)."""
+    page = http.get(url).text
+    return trafilatura.extract(page, include_comments=False, include_tables=False) or ""

@@ -70,7 +70,9 @@ def build(real: bool, with_ai: bool):
         from pipeline.collector.rss_source import RssSource
         from pipeline.clustering.embeddings import EmbeddingClusterer
         cfg = yaml.safe_load((Path(__file__).parent / "collector" / "sources.yaml").read_text())
-        sources = [RssSource(s["name"], s["rss"], Language(s["language"])) for s in cfg["sources"]]
+        sources = [RssSource(s["name"], s["rss"], Language(s["language"]),
+                             full_text_in_feed=s.get("full_text_in_feed", False))
+                   for s in cfg["sources"]]
         clusterer: StoryClusterer = EmbeddingClusterer()
     else:
         from pipeline.collector.fake_source import FakeSource

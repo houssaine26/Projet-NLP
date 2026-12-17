@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel><title>Flux d'exemple</title><link>https://example.com</link><description>test</description><language>fr</language>
+<item>
+  <title>[EXEMPLE] Un nouveau plan de transport adopté</title>
+  <link>https://example.com/article-1</link>
+  <pubDate>Tue, 15 Dec 2026 09:15:50 +0000</pubDate>
+  <category><![CDATA[Économie]]></category>
+  <description><![CDATA[<p>Le conseil a adopté un plan.</p>]]></description>
+  <content:encoded><![CDATA[<p>Le conseil municipal fictif a adopté un nouveau plan de transport pour la ville. Le conseil municipal fictif a adopté un nouveau plan de transport pour la ville. Le conseil municipal fictif a adopté un nouveau plan de transport pour la ville. Le conseil municipal fictif a adopté un nouveau plan de transport pour la ville. Le conseil municipal fictif a adopté un nouveau plan de transport pour la ville. Le conseil municipal fictif a adopté un nouveau plan de transport pour la ville. Le conseil municipal fictif a adopté un nouveau plan de transport pour la ville. Le conseil municipal fictif a adopté un nouveau plan de transport pour la ville.</p><p>The post [EXEMPLE] Un nouveau plan de transport adopté appeared first on Exemple.</p>]]></content:encoded>
+</item>
+<item>
+  <title>[EXEMPLE] Dessin du jour</title>
+  <link>https://example.com/dessin</link>
+  <pubDate>Tue, 15 Dec 2026 08:00:00 +0000</pubDate>
+  <category><![CDATA[Divers]]></category>
+  <content:encoded><![CDATA[<p><img src="x.jpg"/></p><p>The post Dessin appeared first on Exemple.</p>]]></content:encoded>
+</item>
+</channel></rss>
