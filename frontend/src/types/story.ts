@@ -35,16 +35,22 @@ export interface SourceLink {
 /**
  * schemas.StoryOut : un événement avec UN résumé, déjà choisi par l'API
  * selon ?lang= et ?mode=. Si le résumé IA manque, l'API renvoie le résumé
- * Rapide à la place ; si rien n'existe dans la langue, summary vaut null.
+ * Rapide à la place et `mode` vaut alors "fast" (mode RÉEL du résumé) ;
+ * si rien n'existe dans la langue, summary vaut null.
+ * Le titre est celui d'un article dans la langue demandée s'il en existe un.
  */
 export interface StoryOut {
   id: string;
   title: string;
+  /** Langue réelle du titre. Absent des anciennes versions de l'API (< 1.0). */
+  title_language?: Language;
   category: Category;
   created_at: string; // datetime ISO 8601
   sources: string[];
   languages: Language[];
+  /** Langue du résumé renvoyé. */
   language: Language;
+  /** Mode réel du résumé renvoyé ("fast" quand le résumé IA manque). */
   mode: Mode;
   summary: string | null;
   links: SourceLink[];
@@ -57,9 +63,18 @@ export type SummaryMatrix = { [M in Mode]?: { [L in Language]?: string } };
  * Vue client d'un événement : tous les résumés connus, reconstruits à partir
  * des réponses de l'API pour chaque couple (langue, mode).
  */
+/** Un titre et sa langue réelle. */
+export interface LocalizedTitle {
+  text: string;
+  language: Language;
+}
+
 export interface Story {
   id: string;
+  /** Titre de référence (première réponse reçue). */
   title: string;
+  /** Titre renvoyé par l'API pour chaque langue d'interface demandée. */
+  titles: { [L in Language]?: LocalizedTitle };
   category: Category;
   createdAt: string;
   sources: string[];

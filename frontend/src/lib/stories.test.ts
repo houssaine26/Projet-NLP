@@ -5,6 +5,7 @@ import {
   arrangeFeed,
   leadBlocks,
   layoutFrontPage,
+  localTitle,
   buildStories,
   countMissing,
   parseStoryOutList,
@@ -24,6 +25,7 @@ const story = (summaries: Story["summaries"], languages: Story["languages"] = ["
   sources: [],
   languages,
   links: [],
+  titles: {},
   summaries,
 });
 
@@ -178,5 +180,50 @@ describe("layoutFrontPage", () => {
 
   it("sans une, tout va dans la grille", () => {
     expect(layoutFrontPage([story({})], "ai", "fr")).toMatchObject({ lead: null, grid: [{ id: "s" }] });
+  });
+});
+
+describe("API 1.0 : titre traduit et mode réel", () => {
+  const out = (over: Partial<StoryOut>): StoryOut => ({
+    id: "x",
+    title: "Titre",
+    category: "autre",
+    created_at: "2026-12-19T10:00:00Z",
+    sources: ["hespress"],
+    languages: ["fr", "ar"],
+    language: "fr",
+    mode: "fast",
+    summary: null,
+    links: [],
+    ...over,
+  });
+
+  it("garde le titre renvoyé pour chaque langue, avec sa langue réelle", () => {
+    const [s] = buildStories([
+      { language: "fr", mode: "fast", items: [out({ title: "Titre", title_language: "fr" })] },
+      { language: "ar", mode: "fast", items: [out({ title: "عنوان", title_language: "ar", language: "ar" })] },
+      { language: "en", mode: "fast", items: [out({ title: "Titre", title_language: "fr", language: "en" })] },
+    ]);
+    expect(localTitle(s!, "ar")).toEqual({ text: "عنوان", language: "ar" });
+    expect(localTitle(s!, "en")).toEqual({ text: "Titre", language: "fr" });
+  });
+
+  it("ignore un résumé IA dont le mode réel est Rapide (repli serveur)", () => {
+    const [s] = buildStories([
+      { language: "fr", mode: "fast", items: [out({ summary: "Rapide" })] },
+      { language: "fr", mode: "ai", items: [out({ mode: "fast", summary: "Rapide, autre forme" })] },
+    ]);
+    expect(s!.summaries.ai).toBeUndefined();
+  });
+
+  it("reste compatible avec l'ancienne API (sans title_language, mode = mode demandé)", () => {
+    const [s] = buildStories([
+      { language: "fr", mode: "fast", items: [out({ summary: "Même texte" })] },
+      { language: "fr", mode: "ai", items: [out({ mode: "ai", summary: "Même texte" })] },
+    ]);
+    expect(s!.summaries.ai).toBeUndefined();
+    expect(localTitle(s!, "fr")).toEqual({ text: "Titre", language: "fr" });
+    expect(parseStoryOutList([out({})])).toHaveLength(1);
+    expect(() => parseStoryOutList([{ ...out({}), title_language: "de" }])).toThrow();
   });
 });

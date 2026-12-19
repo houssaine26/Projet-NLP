@@ -9,6 +9,7 @@ import {
   isLanguage,
   isMode,
   type Language,
+  type LocalizedTitle,
   type Mode,
   type ResolvedSummary,
   type SourceLink,
@@ -39,6 +40,7 @@ export function isStoryOut(v: unknown): v is StoryOut {
     isRecord(v) &&
     typeof v.id === "string" &&
     typeof v.title === "string" &&
+    (v.title_language === undefined || isLanguage(v.title_language)) &&
     isCategory(v.category) &&
     typeof v.created_at === "string" &&
     isStringArray(v.sources) &&
@@ -90,6 +92,7 @@ export function buildStories(pages: StoryOutPage[]): Story[] {
         story = {
           id: out.id,
           title: out.title,
+          titles: {},
           category: out.category,
           createdAt: out.created_at,
           sources: out.sources,
@@ -101,10 +104,16 @@ export function buildStories(pages: StoryOutPage[]): Story[] {
         order.push(out.id);
       }
       if (story.links.length === 0 && out.links.length > 0) story.links = out.links;
+      story.titles[page.language] ??= {
+        text: out.title,
+        language: out.title_language ?? guessScriptLanguage(out.title) ?? titleLanguage(story),
+      };
 
       const text = out.summary?.trim();
       if (!text) continue;
-      if (page.mode === "ai" && story.summaries.fast?.[page.language] === text) continue;
+      // Repli serveur IA → Rapide : signalé par le mode réel (API ≥ 1.0),
+      // ou à défaut par un texte identique au résumé Rapide.
+      if (page.mode === "ai" && (out.mode !== page.mode || story.summaries.fast?.[page.language] === text)) continue;
       (story.summaries[page.mode] ??= {})[page.language] = text;
     }
   }
@@ -205,6 +214,11 @@ export function readingMinutes(texts: string[], wordsPerMinute = 200): number {
 export function titleLanguage(story: Pick<Story, "title" | "languages">): Language {
   if (guessScriptLanguage(story.title) === "ar") return "ar";
   return story.languages.find((l) => l !== "ar") ?? "fr";
+}
+
+/** Le titre à afficher pour une langue d'interface : celui que l'API a renvoyé pour elle, sinon le titre de référence. */
+export function localTitle(story: Pick<Story, "title" | "titles" | "languages">, language: Language): LocalizedTitle {
+  return story.titles[language] ?? { text: story.title, language: titleLanguage(story) };
 }
 
 export const wordCount = (text: string): number => text.split(/\s+/).filter(Boolean).length;

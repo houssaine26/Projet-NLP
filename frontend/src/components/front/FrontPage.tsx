@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Skeleton, cx } from "../../design-system/primitives";
 import { useLocale } from "../../i18n/LocaleContext";
-import { dirOf, layoutFrontPage, leadBlocks, resolveSummary, safeExternalUrl, splitSentences, titleLanguage } from "../../lib/stories";
+import { dirOf, layoutFrontPage, leadBlocks, localTitle, resolveSummary, safeExternalUrl, splitSentences } from "../../lib/stories";
 import { sourceName, uniqueSources } from "../../lib/sources";
 import type { Language, Mode, Story } from "../../types/story";
 import { StoryVisual } from "../story/StoryVisual";
@@ -220,10 +220,10 @@ function Briefs({ stories, mode, lang, className }: { stories: Story[]; mode: Mo
 /** Une brève : titre souligné en lien, suivi de la première phrase du résumé. */
 function Brief({ story, mode, lang }: { story: Story; mode: Mode; lang: Language }) {
   const resolved = resolveSummary(story, mode, lang);
-  const titleLang = titleLanguage(story);
+  const { text: titleText, language: titleLang } = localTitle(story, lang);
   const sentence = resolved ? splitSentences(resolved.text)[0] : undefined;
   const href = story.links.map((l) => safeExternalUrl(l.url)).find(Boolean);
-  const title = <strong className="font-semibold text-fg underline decoration-1 underline-offset-[3px]">{story.title}</strong>;
+  const title = <strong className="font-semibold text-fg underline decoration-1 underline-offset-[3px]">{titleText}</strong>;
 
   // Le paragraphe suit la langue du titre ; la phrase, si elle est dans une
   // autre langue, est isolée (<bdi>) pour ne pas perturber l'ordre bidi.

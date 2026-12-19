@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button, Dialog, DialogClose, DialogContent, DialogTrigger, Icon, Skeleton } from "../design-system/primitives";
 import { useDigest } from "../hooks/useStories";
 import { useLocale } from "../i18n/LocaleContext";
-import { buildStories, readingMinutes, resolveSummary } from "../lib/stories";
+import { buildStories, localTitle, readingMinutes, resolveSummary } from "../lib/stories";
 import { sourceName, uniqueSources } from "../lib/sources";
 import type { Mode, Story } from "../types/story";
 import { StoryTitle, SummaryPending, SummaryTag, SummaryText } from "./story/StoryParts";
@@ -38,7 +38,7 @@ export function DigestModal({ stories, mode }: DigestModalProps) {
     return () => clearTimeout(timer);
   }, [copy]);
 
-  const minutes = readingMinutes(entries.flatMap((e) => [e.story.title, e.resolved?.text ?? ""]));
+  const minutes = readingMinutes(entries.flatMap((e) => [localTitle(e.story, lang).text, e.resolved?.text ?? ""]));
   const date = new Intl.DateTimeFormat(t.locale, { weekday: "long", day: "numeric", month: "long" }).format(new Date());
 
   async function copyBriefing() {
@@ -46,7 +46,7 @@ export function DigestModal({ stories, mode }: DigestModalProps) {
       `${t.appName} · ${t.digestTitle} · ${date}`,
       ...entries.map(({ story, resolved }, i) =>
         [
-          `${i + 1}. ${story.title}`,
+          `${i + 1}. ${localTitle(story, lang).text}`,
           resolved?.text ?? t.summaryPending,
           `${t.sourcesLabel} : ${story.links.map((l) => `${sourceName(l.source)} ${l.url}`).join(" · ")}`,
         ].join("\n"),

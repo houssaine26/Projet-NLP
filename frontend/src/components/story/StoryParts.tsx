@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import { Tooltip, cx } from "../../design-system/primitives";
 import { LANGUAGE_NAMES } from "../../i18n/strings";
 import { useLocale } from "../../i18n/LocaleContext";
-import { dirOf, safeExternalUrl, titleLanguage } from "../../lib/stories";
+import { dirOf, localTitle, safeExternalUrl } from "../../lib/stories";
 import { sourceName } from "../../lib/sources";
 import type { Mode, ResolvedSummary, SourceLink, Story } from "../../types/story";
 
@@ -41,7 +41,7 @@ export function Kicker({
   );
 }
 
-/** Titre d'un événement : lang/dir posés d'après le texte (arabe → rtl). */
+/** Titre d'un événement dans la langue de l'interface quand l'API en fournit un ; lang/dir d'après sa langue réelle. */
 export function StoryTitle({
   story,
   as: Tag = "h3",
@@ -51,10 +51,12 @@ export function StoryTitle({
   as?: "h2" | "h3";
   className?: string;
 }) {
-  const lang = titleLanguage(story);
+  const { lang: uiLang } = useLocale();
+  const title = localTitle(story, uiLang);
+  const lang = title.language;
   return (
     <Tag lang={lang} dir={dirOf(lang)} className={cx("headline text-balance", className)}>
-      {story.title}
+      {title.text}
     </Tag>
   );
 }

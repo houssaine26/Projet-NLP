@@ -265,19 +265,31 @@ export const MOCK_STORIES: MockStory[] = [
 
 // ---------- Faux backend ----------
 
+/** Comme StoryService._title : le titre d'un article dans la langue demandée, sinon celui de l'événement. */
+function titleFor(s: MockStory, lang: Language): { title: string; title_language: Language } {
+  const own = s.links.find((l) => l.language === lang);
+  if (own) return { title: own.title, title_language: lang };
+  const match = s.links.find((l) => l.title === s.title);
+  return { title: s.title, title_language: match?.language ?? s.links[0]?.language ?? lang };
+}
+
 function toStoryOut(s: MockStory, lang: Language, mode: Mode, now: number): StoryOut {
   let summary = s.summaries[mode]?.[lang] ?? null;
-  if (summary === null && mode === "ai") summary = s.summaries.fast?.[lang] ?? null;
+  let realMode = mode;
+  if (summary === null && mode === "ai") {
+    summary = s.summaries.fast?.[lang] ?? null;
+    if (summary !== null) realMode = "fast"; // mode RÉEL, comme l'API 1.0
+  }
   const sources = s.links.map((l) => l.source);
   return {
     id: s.id,
-    title: s.title,
+    ...titleFor(s, lang),
     category: s.category,
     created_at: new Date(now - s.hoursAgo * 3_600_000).toISOString(),
     sources,
     languages: [...new Set(s.links.map((l) => l.language))],
     language: lang,
-    mode,
+    mode: realMode,
     summary,
     links: s.links,
   };
