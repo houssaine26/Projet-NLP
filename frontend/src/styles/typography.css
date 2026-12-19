@@ -1,0 +1,93 @@
+/*
+ * Typographie.
+ *   Serif (Newsreader)        : marque, titres, chapeaux
+ *   Sans (Inter)              : interface, métadonnées, compteurs
+ *   Arabe (IBM Plex Sans Arabic) : tout bloc lang="ar", sans italique
+ * Polices chargées par index.html (display=swap) ; piles système sinon.
+ */
+:root {
+  --font-sans: "Inter", "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Newsreader", "Source Serif 4", "Iowan Old Style", "Charter", Georgia, "Times New Roman", serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma,
+    sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11";
+  }
+
+  /* lang="ar" n'est posé que sur les blocs dont le texte est en arabe */
+  [lang="ar"],
+  [lang="ar"] * {
+    font-family: var(--font-arabic);
+    font-style: normal;
+    letter-spacing: 0;
+    line-height: 1.55;
+  }
+}
+
+@layer components {
+  /* Titres : serif à taille optique, interlettrage serré sur les grands corps */
+  .headline {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: rgb(var(--color-fg));
+  }
+  .headline-xl {
+    letter-spacing: -0.028em;
+  }
+
+  /* L'arabe est plus massif à corps égal : graisse et corps réduits, interligne plus ouvert */
+  .headline[lang="ar"] {
+    font-family: var(--font-arabic);
+    font-weight: 500;
+    font-size: 0.9em;
+    line-height: 1.55;
+    letter-spacing: 0;
+  }
+
+  /* Surtitre de catégorie, libellés de section */
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .kicker:lang(ar) {
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* Métadonnées : sans, petite taille, chiffres alignés */
+  .meta {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: rgb(var(--color-fg-subtle));
+    font-variant-numeric: tabular-nums;
+  }
+
+  .summary {
+    color: rgb(var(--color-fg-muted));
+  }
+  .summary[lang="ar"] {
+    line-height: 1.8;
+  }
+
+  /* Chapeau de la une : serif, corps de lecture */
+  .standfirst {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    color: rgb(var(--color-fg));
+  }
+  .standfirst[lang="ar"] {
+    font-family: var(--font-arabic);
+    line-height: 1.75;
+  }
+}

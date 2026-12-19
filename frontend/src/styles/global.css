@@ -1,0 +1,56 @@
+@import "./tokens.css";
+@import "./typography.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-canvas text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-fg;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-fg ring-offset-2 ring-offset-canvas;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .fade-x {
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+  [dir="rtl"] .fade-x {
+    mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+  }
+  /* Lien texte : soulignement fin qui se renforce au survol */
+  .link-rule {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgb(var(--color-line));
+    transition: text-decoration-color 150ms, color 150ms;
+  }
+  .link-rule:hover {
+    text-decoration-color: currentColor;
+  }
+}
