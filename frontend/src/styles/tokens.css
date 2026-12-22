@@ -1,0 +1,67 @@
+/*
+ * News Hub : design tokens.
+ * Thème clair « papier » par défaut (:root) ; sombre optionnel ([data-theme="dark"]).
+ * Triplets RGB pour que Tailwind gère l'opacité (bg-accent/10).
+ * Pas d'ombres portées ni de coins arrondis : la structure vient des filets.
+ */
+:root {
+  color-scheme: light;
+
+  /* Papier */
+  --color-canvas: 246 243 236;       /* #F6F3EC fond */
+  --color-surface: 251 249 245;      /* #FBF9F5 modale, menus */
+  --color-sunken: 239 236 228;       /* #EFECE4 survol */
+
+  /* Encre (contrastes sur #F6F3EC) */
+  --color-fg: 20 20 19;              /* #141413  ~17:1 */
+  --color-fg-muted: 92 90 85;        /* #5C5A55  ~6.4:1 */
+  --color-fg-subtle: 111 108 100;    /* #6F6C64  ~4.8:1 : métadonnées (AA) */
+  --color-fg-faint: 133 130 122;     /* #85827A  ~3.5:1 : icônes et séparateurs, jamais du texte courant */
+
+  /* Accents */
+  --color-accent: 184 74 39;         /* #B84A27 rouille ~4.9:1 */
+  --color-on-accent: 251 249 245;
+  --color-ai: 29 78 216;             /* #1D4ED8 bleu presse ~6.1:1 */
+
+  /* Filets */
+  --color-line: 221 216 206;         /* #DDD8CE 1px */
+  --color-line-strong: 20 20 19;     /* filet d'encre des sections */
+
+  /* Visuels générés : un fond sourd par rubrique (texte crème par-dessus, ~7:1 et plus) */
+  --visual-ink: 241 235 221;         /* #F1EBDD */
+  --visual-politique: 31 42 68;      /* bleu nuit */
+  --visual-economie: 110 68 28;      /* ocre brun */
+  --visual-societe: 38 84 78;        /* sarcelle */
+  --visual-sport: 42 82 46;          /* vert stade */
+  --visual-culture: 86 44 76;        /* prune */
+  --visual-tech: 40 48 60;           /* ardoise */
+  --visual-monde: 124 52 28;         /* rouille */
+  --visual-autre: 70 67 60;          /* gris chaud */
+
+  /* Formes */
+  --radius-control: 2px;
+  --shadow-overlay: 0 10px 30px rgb(20 20 19 / 0.10), 0 1px 2px rgb(20 20 19 / 0.06);
+
+  /* Mise en page */
+  --page-width: 1320px;
+  --masthead-height: 56px;
+  --categorybar-height: 48px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-canvas: 18 18 17;          /* #121211 */
+  --color-surface: 26 26 24;
+  --color-sunken: 34 34 31;
+  --color-fg: 240 237 230;
+  --color-fg-muted: 178 173 163;
+  --color-fg-subtle: 150 145 135;
+  --color-fg-faint: 112 108 100;
+  --color-accent: 226 126 92;
+  --color-on-accent: 18 18 17;
+  --color-ai: 132 160 255;
+  --color-line: 52 51 47;
+  --color-line-strong: 240 237 230;
+  --shadow-overlay: 0 16px 40px rgb(0 0 0 / 0.5);
+}
