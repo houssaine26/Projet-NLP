@@ -54,6 +54,9 @@ export interface StoryOut {
   mode: Mode;
   summary: string | null;
   links: SourceLink[];
+  /** Photo hébergée par la source et nom de cette source (crédit). */
+  image_url?: string | null;
+  image_source?: string | null;
 }
 
 /** Même forme que core.domain.Story.summaries : summaries[mode][langue]. */
@@ -81,6 +84,9 @@ export interface Story {
   languages: Language[];
   links: SourceLink[];
   summaries: SummaryMatrix;
+  /** Photo d'un des articles (lien direct vers la source), si elle existe. */
+  imageUrl?: string | null;
+  imageSource?: string | null;
 }
 
 /** Pourquoi le résumé affiché n'est pas celui demandé. */

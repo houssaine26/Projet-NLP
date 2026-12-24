@@ -168,6 +168,5 @@ anglais, événement surtout en arabe, événement sans aucun résumé. Les mock
   - la colonne « En bref » (titres soulignés suivis d'une phrase), qui n'apparaît qu'à partir de 2 brèves.
   - Les rangées utilisent la sous-grille CSS (`grid-rows-subgrid`) : surtitres, titres, résumés et visuels s'alignent d'une colonne à l'autre.
 - **Visuels** (`story/StoryVisual.tsx`) :
-  - le contrat `StoryOut` n'a pas d'image, donc chaque événement reçoit un visuel génératif : un motif choisi par un hachage stable de l'id, sur la couleur de sa rubrique (`--visual-*`) ;
-  - il est légendé « Illustration · rubrique · d'après les sources », jamais présenté comme une photo de presse ;
-  - une prop `photo` est prête pour le jour où le backend fournira une image (`loading="lazy"`, `alt`, crédit).
+  - la photo fournie par l'API (`image_url`), avec le nom de la source en crédit (`image_source`) ;
+  - sans photo, ou si elle ne se charge pas, la carte n'affiche que du texte.

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel><title>Flux d'exemple avec images</title><link>https://example.com</link><description>test</description>
+<item>
+  <title>media</title><link>https://example.com/media</link>
+  <enclosure url="https://img.example.com/enclosure.jpg" type="image/jpeg" length="1"/>
+  <media:content url="https://img.example.com/film.mp4" type="video/mp4" medium="video"/>
+  <media:content url="https://img.example.com/media.jpg" type="image/jpeg"/>
+  <content:encoded><![CDATA[<p><img src="https://img.example.com/body.jpg"/></p>]]></content:encoded>
+</item>
+<item>
+  <title>thumbnail</title><link>https://example.com/thumbnail</link>
+  <media:thumbnail url="https://img.example.com/thumbnail.jpg"/>
+  <enclosure url="https://img.example.com/enclosure.jpg" type="image/jpeg" length="1"/>
+</item>
+<item>
+  <title>enclosure</title><link>https://example.com/enclosure</link>
+  <enclosure url="https://img.example.com/son.mp3" type="audio/mpeg" length="1"/>
+  <enclosure url="https://img.example.com/photo.jpg" type="image/jpeg" length="1"/>
+  <content:encoded><![CDATA[<p><img src="https://img.example.com/body.jpg"/></p>]]></content:encoded>
+</item>
+<item>
+  <title>body</title><link>https://example.com/body</link>
+  <content:encoded><![CDATA[<p>Texte</p><img alt="a" src="https://img.example.com/first.jpg?w=1&amp;h=2"/><img src="https://img.example.com/second.jpg"/>]]></content:encoded>
+</item>
+<item>
+  <title>unsafe</title><link>https://example.com/unsafe</link>
+  <media:content url="data:image/png;base64,AAAA" type="image/png"/>
+  <media:thumbnail url="ftp://img.example.com/x.jpg"/>
+</item>
+<item>
+  <title>none</title><link>https://example.com/none</link>
+  <description>Pas de photo</description>
+</item>
+</channel></rss>

@@ -111,7 +111,11 @@ class EmbeddingClusterer(StoryClusterer):
         """Construit la story d'un groupe et note son id sur chaque article."""
         # Article central = le plus similaire aux autres. On retire la diagonale (similarité
         # avec soi-même) ; la somme donne le même classement que la moyenne.
-        central = int(np.argmax(similarity.sum(axis=1) - similarity.diagonal()))
+        centrality = similarity.sum(axis=1) - similarity.diagonal()
+        central = int(np.argmax(centrality))
+        # Photo : celle de l'article le plus central parmi ceux qui en ont une
+        by_centrality = [articles[i] for i in np.argsort(-centrality, kind="stable")]
+        image_url = next((a.image_url for a in by_centrality if a.image_url), None)
         categories = Counter(a.category for a in articles if a.category != Category.OTHER)
         story = Story(
             id=story_id(articles),
@@ -121,6 +125,7 @@ class EmbeddingClusterer(StoryClusterer):
             article_ids=[a.id for a in articles],
             sources=list(dict.fromkeys(a.source for a in articles)),  # sans doublons, ordre gardé
             languages=list(dict.fromkeys(a.language for a in articles)),
+            image_url=image_url,
         )
         for article in articles:
             article.story_id = story.id

@@ -1,6 +1,7 @@
 """👤 Responsable : Personne A (collecte)"""
 import html
 import re
+from typing import Optional
 
 import trafilatura
 
@@ -29,7 +30,10 @@ def clean_html(raw: str) -> str:
     return re.sub(r"[ \t]+", " ", text).strip()
 
 
-def extract_text(url: str) -> str:
-    """Télécharge la page et ne garde que le texte de l'article (sans menus ni pubs)."""
+def extract_page(url: str) -> tuple[str, Optional[str]]:
+    """Télécharge la page UNE fois : le texte de l'article (sans menus ni pubs), et le lien
+    de la photo que la page annonce elle-même (og:image). La photo n'est pas téléchargée."""
     page = http.get(url).text
-    return trafilatura.extract(page, include_comments=False, include_tables=False) or ""
+    text = trafilatura.extract(page, include_comments=False, include_tables=False) or ""
+    metadata = trafilatura.extract_metadata(page)
+    return text, metadata.image if metadata else None

@@ -1,13 +1,18 @@
 from pathlib import Path
+from types import SimpleNamespace
 
+import feedparser
 import pytest
 
 from core.domain import Category, Language
+from pipeline.collector import http
 from pipeline.collector.categories import category_from_url, to_category
 from pipeline.collector.extract_text import clean_html
-from pipeline.collector.rss_source import RssSource, article_id
+from pipeline.collector.rss_source import RssSource, _image_url, article_id
 
-FEED = (Path(__file__).parent / "fixtures" / "sample_feed.xml").read_bytes()
+FIXTURES = Path(__file__).parent / "fixtures"
+FEED = (FIXTURES / "sample_feed.xml").read_bytes()
+IMAGES_FEED = (FIXTURES / "images_feed.xml").read_bytes()
 
 
 def source(**kw):
@@ -80,3 +85,51 @@ def test_read_also_lines_are_removed():
     assert "Un tout autre article" not in text
     assert "Le conseil adopte" in text
     assert "Le public peut lire aussi : le rapport complet" in text
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("media", "https://img.example.com/media.jpg"),          # avant tout le reste, vidéo ignorée
+    ("thumbnail", "https://img.example.com/thumbnail.jpg"),  # avant enclosure
+    ("enclosure", "https://img.example.com/photo.jpg"),      # avant le contenu, audio ignoré
+    ("body", "https://img.example.com/first.jpg?w=1&h=2"),   # première <img> du contenu
+    ("unsafe", None),                                        # seulement http(s)
+    ("none", None),
+])
+def test_image_url_order(title, expected):
+    entry, = [e for e in feedparser.parse(IMAGES_FEED).entries if e.title == title]
+    assert _image_url(entry) == expected
+
+
+def feed_with_same_image(count):
+    """Un article complet dont la photo est répétée sur `count` éléments du flux."""
+    image = b'<enclosure url="https://img.example.com/a.jpg" type="image/jpeg" length="1"/>'
+    extra = b"<item><title>x</title>" + image + b"</item>"
+    feed = FEED.replace(b"<link>https://example.com/article-1</link>",
+                        b"<link>https://example.com/article-1</link>" + image)
+    return feed.replace(b"</channel>", extra * (count - 1) + b"</channel>")
+
+
+def test_parse_fills_image_url():
+    assert source().parse(FEED)[0].image_url is None
+    assert source().parse(feed_with_same_image(1))[0].image_url == "https://img.example.com/a.jpg"
+
+
+def test_image_repeated_everywhere_is_ignored():
+    assert source().parse(feed_with_same_image(2))[0].image_url is not None
+    assert source().parse(feed_with_same_image(3))[0].image_url is None
+
+
+def test_page_photo_replaces_a_missing_or_repeated_one(monkeypatch):
+    calls = []
+
+    def fake_get(url):
+        calls.append(url)
+        body = "Le conseil municipal fictif a adopté un nouveau plan de transport. " * 10
+        return SimpleNamespace(text='<html><head><meta property="og:image" content="https://img.example.com/page.jpg"/>'
+                                    f"</head><body><article><p>{body}</p></article></body></html>")
+    monkeypatch.setattr(http, "get", fake_get)
+    pages = RssSource("exemple", "https://example.com/feed", Language.FR)  # extrait seulement
+    assert pages.parse(FEED)[0].image_url == "https://img.example.com/page.jpg"
+    assert calls == ["https://example.com/article-1", "https://example.com/dessin"]  # une fois par article
+    assert pages.parse(feed_with_same_image(1))[0].image_url == "https://img.example.com/a.jpg"
+    assert pages.parse(feed_with_same_image(3))[0].image_url == "https://img.example.com/page.jpg"

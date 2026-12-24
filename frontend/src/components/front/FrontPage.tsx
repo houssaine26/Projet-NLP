@@ -294,7 +294,7 @@ function GridStory({ story, mode, lang }: { story: Story; mode: Mode; lang: Lang
         {resolved && <SummaryTag resolved={resolved} />}
         <SourceLinks links={story.links} max={2} />
       </div>
-      <StoryVisual story={story} ratio="landscape" caption={false} className="pt-5" />
+      <StoryVisual story={story} ratio="landscape" className="pt-5" />
     </article>
   );
 }

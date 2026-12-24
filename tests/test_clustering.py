@@ -132,3 +132,12 @@ def test_import_does_not_need_ml_libraries():
     code = ("import sys, pipeline.clustering.embeddings; "
             "sys.exit(any(m in sys.modules for m in ('torch', 'sentence_transformers')))")
     assert subprocess.run([sys.executable, "-c", code]).returncode == 0
+
+
+def test_story_image_is_the_most_central_one_available():
+    def image(**urls):
+        return group([article(i, angle, image_url=urls.get(i))
+                      for i, angle in [("side", "0"), ("center", "12"), ("far", "30")]])[0].image_url
+    assert image(side="side.jpg", center="center.jpg", far="far.jpg") == "center.jpg"
+    assert image(side="side.jpg", far="far.jpg") == "side.jpg"  # l'article central n'a pas de photo
+    assert image() is None

@@ -43,6 +43,7 @@ class Article(BaseModel):
     published_at: datetime
     category: Category = Category.OTHER
     story_id: Optional[str] = None  # rempli par le regroupement
+    image_url: Optional[str] = None  # photo hébergée par la source (jamais copiée chez nous)
 
 
 class Story(BaseModel):
@@ -56,6 +57,7 @@ class Story(BaseModel):
     languages: list[Language] = Field(default_factory=list)
     # summaries[mode][langue] = texte du résumé
     summaries: dict[Mode, dict[Language, str]] = Field(default_factory=dict)
+    image_url: Optional[str] = None  # photo d'un de ses articles
 
     def summary(self, mode: Mode, language: Language) -> Optional[str]:
         return self.summaries.get(mode, {}).get(language)
