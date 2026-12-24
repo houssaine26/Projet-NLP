@@ -7,3 +7,5 @@ protobuf
 sentence-transformers
 rouge-score
 datasets
+pandas
+matplotlib
