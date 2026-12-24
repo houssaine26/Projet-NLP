@@ -9,6 +9,7 @@ Licence des modèles XL-Sum : CC BY-NC-SA 4.0 (usage non commercial : OK pour l'
 on charge le tokenizer et le modèle directement.
 Dépendances : pip install -r requirements-ml.txt
 """
+import os
 import re
 from typing import Optional
 
@@ -26,6 +27,9 @@ class Mt5Summarizer(Summarizer):
     mode = Mode.AI
 
     def __init__(self, model_name: str = XLSUM, device: Optional[str] = None):
+        # Sinon transformers télécharge en arrière-plan une 2e copie du modèle (2,3 Go,
+        # format safetensors) et le programme ne se termine pas avant la fin.
+        os.environ.setdefault("DISABLE_SAFETENSORS_CONVERSION", "true")
         import torch
         from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
         self.torch = torch
@@ -39,14 +43,17 @@ class Mt5Summarizer(Summarizer):
             return None  # TODO(B) : CrossSumSummarizer pour les autres langues
         # Plusieurs articles : on concatène (le modèle tronque à 512 tokens).
         # TODO(B) : meilleure stratégie ? (article le plus central, début de chaque article…)
-        text = _clean(" ".join(texts))
-        enc = self.tokenizer(text, return_tensors="pt", truncation=True,
-                             max_length=512).to(self.device)
+        return self.generate([" ".join(texts)])[0]
+
+    def generate(self, texts: list[str]) -> list[str]:
+        """Un résumé par texte, en un seul lot (utilisé aussi par evaluation/evaluate.py)."""
+        enc = self.tokenizer([_clean(t) for t in texts], return_tensors="pt", padding=True,
+                             truncation=True, max_length=512).to(self.device)
         with self.torch.no_grad():
             ids = self.model.generate(**enc, max_length=84, num_beams=4,
                                       no_repeat_ngram_size=2)
-        return self.tokenizer.decode(ids[0], skip_special_tokens=True,
-                                     clean_up_tokenization_spaces=False)
+        return self.tokenizer.batch_decode(ids, skip_special_tokens=True,
+                                           clean_up_tokenization_spaces=False)
 
 
 class CrossSumSummarizer(Summarizer):
