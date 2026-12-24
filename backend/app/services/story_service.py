@@ -84,12 +84,16 @@ class StoryService:
             summary = story.summary(Mode.FAST, lang)  # repli si le résumé IA manque
             mode = Mode.FAST if summary else mode
         title, title_language = self._title(story, articles, lang)
+        # Pas de photo sans crédit : on retrouve l'article (donc la source) dont elle vient
+        photo = next((a for a in articles if a.image_url and a.image_url == story.image_url), None)
         return StoryOut(id=story.id, title=title, title_language=title_language,
                         category=story.category, created_at=story.created_at,
                         sources=story.sources, languages=story.languages,
                         language=lang, mode=mode, summary=summary,
                         links=[SourceLink(source=a.source, title=a.title, url=a.url,
-                                          language=a.language) for a in articles])
+                                          language=a.language) for a in articles],
+                        image_url=photo.image_url if photo else None,
+                        image_source=photo.source if photo else None)
 
     @staticmethod
     def _title(story: Story, articles: list[Article], lang: Language) -> tuple[str, Language]:

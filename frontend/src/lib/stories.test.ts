@@ -226,4 +226,12 @@ describe("API 1.0 : titre traduit et mode réel", () => {
     expect(parseStoryOutList([out({})])).toHaveLength(1);
     expect(() => parseStoryOutList([{ ...out({}), title_language: "de" }])).toThrow();
   });
+
+  it("transmet la photo et sa source, et accepte une API sans image", () => {
+    const image = { image_url: "https://img.example.com/a.jpg", image_source: "le360" };
+    const [s] = buildStories([{ language: "fr", mode: "fast", items: parseStoryOutList([out(image)]) }]);
+    expect(s).toMatchObject({ imageUrl: image.image_url, imageSource: "le360" });
+    expect(parseStoryOutList([out({ image_url: null, image_source: null })])).toHaveLength(1);
+    expect(() => parseStoryOutList([{ ...out({}), image_url: 3 }])).toThrow();
+  });
 });

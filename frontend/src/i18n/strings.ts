@@ -10,8 +10,7 @@ export interface UiStrings {
   clocksLabel: string;
   homeTime: string;
   briefsTitle: string;
-  visualLabel: string;
-  visualCaption: (category: string, sources: string) => string;
+  photoCredit: (source: string) => string;
   stats: (stories: number, articles: number, sources: number) => string;
   // Contrôles
   language: string;
@@ -92,8 +91,7 @@ const fr: UiStrings = {
   clocksLabel: "Heure dans le monde",
   homeTime: "Heure de Rabat",
   briefsTitle: "En bref",
-  visualLabel: "Visuel généré",
-  visualCaption: (c, src) => `Illustration · ${c} · d'après ${src}`,
+  photoCredit: (src) => `Photo · ${src}`,
   stats: (s, a, src) => `${s} événements · ${a} articles · ${src} sources`,
   language: "Langue",
   summaryMode: "Type de résumé",
@@ -171,8 +169,7 @@ const ar: UiStrings = {
   clocksLabel: "الوقت في العالم",
   homeTime: "توقيت الرباط",
   briefsTitle: "باختصار",
-  visualLabel: "صورة مولّدة",
-  visualCaption: (c, src) => `رسم توضيحي · ${c} · عن ${src}`,
+  photoCredit: (src) => `الصورة · ${src}`,
   stats: (s, a, src) => `${s} أحداث · ${a} مقالات · ${src} مصادر`,
   language: "اللغة",
   summaryMode: "نوع الملخص",
@@ -249,8 +246,7 @@ const en: UiStrings = {
   clocksLabel: "World time",
   homeTime: "Rabat time",
   briefsTitle: "In brief",
-  visualLabel: "Generated visual",
-  visualCaption: (c, src) => `Illustration · ${c} · from ${src}`,
+  photoCredit: (src) => `Photo · ${src}`,
   stats: (s, a, src) => `${s} stories · ${a} articles · ${src} sources`,
   language: "Language",
   summaryMode: "Summary type",

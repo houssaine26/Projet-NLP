@@ -25,6 +25,8 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
 const isStringArray = (v: unknown): v is string[] =>
   Array.isArray(v) && v.every((x) => typeof x === "string");
 
+const isOptionalString = (v: unknown): v is string | null | undefined => v == null || typeof v === "string";
+
 function isSourceLink(v: unknown): v is SourceLink {
   return (
     isRecord(v) &&
@@ -49,7 +51,9 @@ export function isStoryOut(v: unknown): v is StoryOut {
     isLanguage(v.language) &&
     isMode(v.mode) &&
     (v.summary === null || typeof v.summary === "string") &&
-    (v.links === undefined || (Array.isArray(v.links) && v.links.every(isSourceLink)))
+    (v.links === undefined || (Array.isArray(v.links) && v.links.every(isSourceLink))) &&
+    isOptionalString(v.image_url) &&
+    isOptionalString(v.image_source)
   );
 }
 
@@ -99,6 +103,8 @@ export function buildStories(pages: StoryOutPage[]): Story[] {
           languages: out.languages,
           links: out.links,
           summaries: {},
+          imageUrl: out.image_url,
+          imageSource: out.image_source,
         };
         byId.set(out.id, story);
         order.push(out.id);
@@ -321,14 +327,4 @@ export function layoutFrontPage(
   const pool = remaining.slice(gridRow);
   const briefs = pool.length >= 2 ? pool.slice(0, maxBriefs) : [];
   return { lead, second, boxes, briefs, grid: [...firstRow, ...pool.slice(briefs.length)] };
-}
-
-/** Petit hachage stable (FNV-1a) pour varier les visuels générés d'un événement à l'autre. */
-export function stableHash(text: string): number {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return h >>> 0;
 }

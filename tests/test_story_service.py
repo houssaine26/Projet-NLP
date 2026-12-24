@@ -1,3 +1,4 @@
+import json
 from datetime import date, datetime, timezone
 
 from backend.app.services.story_service import StoryService
@@ -105,3 +106,27 @@ def test_stats(tmp_path):
     assert (stats.multi_source_stories, stats.multi_language_stories) == (1, 1)
     assert stats.by_language == {"fr": 1, "ar": 1}
     assert stats.by_category == {"tech": 1}
+
+
+def test_image_comes_with_its_source(tmp_path):
+    repo = JsonRepository(tmp_path)
+    now = datetime(2026, 12, 19, tzinfo=timezone.utc)
+    repo.save_articles([
+        Article(id=i, source=i, url=i, title=i, text="x", language=Language.FR, published_at=now,
+                image_url=image) for i, image in [("s1", None), ("s2", "https://img.example.com/2.jpg")]])
+    repo.save_stories([Story(id="s", title="s1", category=Category.TECH, created_at=now,
+                             article_ids=["s1", "s2"], image_url="https://img.example.com/2.jpg")])
+    service = StoryService(repo)
+    for out in (service.list_stories(Language.FR, Mode.AI)[0], service.get_story("s", Language.FR, Mode.AI)):
+        assert (out.image_url, out.image_source) == ("https://img.example.com/2.jpg", "s2")
+
+
+def test_old_json_without_image_still_loads(tmp_path):
+    repo = make_repo(tmp_path)
+    for path in (repo.articles_file, repo.stories_file):  # fichiers écrits avant l'ajout du champ
+        items = json.loads(path.read_text(encoding="utf-8"))
+        for item in items:
+            del item["image_url"]
+        path.write_text(json.dumps(items), encoding="utf-8")
+    out = StoryService(repo).get_story("big", Language.FR, Mode.AI)
+    assert (out.title, out.image_url, out.image_source) == ("t", None, None)

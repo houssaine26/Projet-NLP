@@ -17,3 +17,10 @@ frontend/dist/
 *.log
 frontend/dist/
 *.local
+# Outils et fichiers locaux (propres à chaque poste)
+CLAUDE.md
+.claude/
+Claude outputs/
+graphify-out/
+site-d/
+data/cache/

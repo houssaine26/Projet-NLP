@@ -102,3 +102,8 @@ def test_list_keeps_the_fields_used_by_the_frontend(client):
     story = client.get("/api/stories?lang=fr&mode=ai&day=2026-12-14").json()[0]
     assert story["summary"] == "ia"  # du texte, pas un objet
     assert {"id", "title", "category", "links"} <= story.keys()
+
+
+def test_image_fields_are_optional(client):
+    for story in (client.get("/api/stories?day=2026-12-14").json()[0], client.get("/api/stories/full").json()):
+        assert (story["image_url"], story["image_source"]) == (None, None)

@@ -28,6 +28,8 @@ class StoryOut(BaseModel):
     mode: Mode                  # mode RÉEL du résumé renvoyé ("fast" si le résumé IA manque)
     summary: Optional[str]      # None si pas encore disponible dans cette langue
     links: list[SourceLink] = []
+    image_url: Optional[str] = None     # photo hébergée par la source, None si aucune
+    image_source: Optional[str] = None  # nom de la source à créditer
 
 
 class SummaryOut(BaseModel):

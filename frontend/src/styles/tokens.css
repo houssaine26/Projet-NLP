@@ -27,17 +27,6 @@
   --color-line: 221 216 206;         /* #DDD8CE 1px */
   --color-line-strong: 20 20 19;     /* filet d'encre des sections */
 
-  /* Visuels générés : un fond sourd par rubrique (texte crème par-dessus, ~7:1 et plus) */
-  --visual-ink: 241 235 221;         /* #F1EBDD */
-  --visual-politique: 31 42 68;      /* bleu nuit */
-  --visual-economie: 110 68 28;      /* ocre brun */
-  --visual-societe: 38 84 78;        /* sarcelle */
-  --visual-sport: 42 82 46;          /* vert stade */
-  --visual-culture: 86 44 76;        /* prune */
-  --visual-tech: 40 48 60;           /* ardoise */
-  --visual-monde: 124 52 28;         /* rouille */
-  --visual-autre: 70 67 60;          /* gris chaud */
-
   /* Formes */
   --radius-control: 2px;
   --shadow-overlay: 0 10px 30px rgb(20 20 19 / 0.10), 0 1px 2px rgb(20 20 19 / 0.06);
