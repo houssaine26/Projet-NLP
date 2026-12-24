@@ -11,10 +11,10 @@ from typing import Optional
 
 import feedparser
 
-from core.domain import Article, Language
+from core.domain import Article, Category, Language
 from core.ports import ArticleSource
 from pipeline.collector import http
-from pipeline.collector.categories import to_category
+from pipeline.collector.categories import category_from_url, to_category
 from pipeline.collector.extract_text import clean_html, extract_text
 
 log = logging.getLogger(__name__)
@@ -55,12 +55,15 @@ class RssSource(ArticleSource):
             if len(text.split()) < MIN_WORDS:
                 log.info("%s : ignoré (texte trop court) %s", self.name, url)
                 continue
-            tags = [t.get("term", "") for t in entry.get("tags", [])]
+            tags = [t.get("term") or "" for t in entry.get("tags", [])]
+            category = to_category(tags)
+            if category == Category.OTHER:  # pas d'étiquette utile (ex. Le360) → rubrique de l'URL
+                category = category_from_url(url)
             articles.append(Article(
                 id=article_id(url), source=self.name, url=url,
                 title=clean_html(entry.get("title", "")) or entry.get("title", ""),
                 text=text, language=self.language, published_at=_published(entry),
-                category=to_category(tags),
+                category=category,
             ))
         return articles
 

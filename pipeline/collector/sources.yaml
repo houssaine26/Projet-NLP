@@ -2,25 +2,34 @@
 # full_text_in_feed : true si le flux contient l'article complet (content:encoded),
 #                     false s'il ne donne qu'un extrait → on télécharge la page.
 # Vérifier chaque source avec : python -m pipeline.collector.check_sources
+# Deux sources par langue : si un site est en panne, l'autre prend le relais.
 sources:
-  - name: hespress
-    rss: https://www.hespress.com/feed
+  # Français
+  - name: le360
+    rss: https://fr.le360.ma/arc/outboundfeeds/rss/?outputType=xml
+    language: fr
+    full_text_in_feed: true
+  - name: challenge
+    rss: https://www.challenge.ma/feed/
+    language: fr
+    full_text_in_feed: true
+  # Arabe
+  - name: le360-ar
+    rss: https://ar.le360.ma/arc/outboundfeeds/rss/?outputType=xml
     language: ar
     full_text_in_feed: true
-  - name: hespress-en
-    rss: https://en.hespress.com/feed
-    language: en
+  - name: kech24
+    rss: https://kech24.com/feed
+    language: ar
     full_text_in_feed: true
-  - name: le360
-    rss: https://fr.le360.ma/feed/
-    language: fr
-    full_text_in_feed: false   # TODO(A) : vérifier
-  - name: medias24
-    rss: https://medias24.com/feed/
-    language: fr
+  # Anglais
+  - name: yabiladi-en
+    rss: https://en.yabiladi.com/rss/news.xml
+    language: en
     full_text_in_feed: false   # extrait seulement → page téléchargée
-  - name: lematin
-    rss: https://lematin.ma/rssFeed/0
-    language: fr
-    full_text_in_feed: false   # TODO(A) : vérifier
-# Plus tard : telquel (fr), akhbarona (ar), alakhbar (ar), aujourdhui (fr)…
+  - name: northafricapost
+    rss: https://northafricapost.com/feed
+    language: en
+    full_text_in_feed: false   # extrait seulement → page téléchargée
+# Retirées le 24/12/2026 : hespress, hespress-en, medias24, lematin.
+# Ces sites répondent 403 (Cloudflare) à notre programme : on respecte leur refus.

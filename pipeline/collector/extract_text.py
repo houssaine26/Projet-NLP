@@ -11,16 +11,21 @@ _FOOTERS = [
     re.compile(r"L[’']article .*? est apparu en premier sur .*?\.?\s*$", re.S),
     re.compile(r"ظهرت المقالة .*? أولاً على .*?\.?\s*$", re.S),
 ]
+# Ligne "Lire aussi | titre d'un autre article" (Challenge) : elle polluerait les résumés.
+_READ_ALSO = re.compile(r"^[ \t]*Lire aussi[ \t\xa0]*[|:].*$", re.M | re.I)
 
 
 def clean_html(raw: str) -> str:
-    """HTML du flux → texte brut, sans le pied de page "The post … appeared first on …"."""
+    """HTML du flux → texte brut, sans le pied de page "The post … appeared first on …"
+    ni les lignes "Lire aussi | …"."""
     text = trafilatura.extract(f"<html><body>{raw}</body></html>") or ""
     if not text:  # repli simple
         text = re.sub(r"<[^>]+>", " ", raw)
     text = html.unescape(text)
     for footer in _FOOTERS:
         text = footer.sub("", text)
+    text = _READ_ALSO.sub("", text)
+    text = re.sub(r"\n\s*\n+", "\n", text)  # lignes vides laissées par le nettoyage
     return re.sub(r"[ \t]+", " ", text).strip()
 
 
